@@ -1,2 +1,28 @@
-^X
+# Arquivos gerados pelo Flutter e pelo Dart
+/.dart_tool/
+/.flutter-plugins
+/.flutter-plugins-dependencies
+/.packages
+/.pub/
+/.pub-cache/
+/build/
+/coverage/
 
+# Configurações locais e dependências de plataforma
+/android/.gradle/
+/android/local.properties
+/ios/Pods/
+/ios/.symlinks/
+/ios/Flutter/ephemeral/
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+*.iml
+*.log
+/.gitignore.save
+
+# Caches locais do Unity presentes em revisões anteriores
+/Library/
+/Logs/
+/Temp/
+/Obj/
+/UserSettings/
