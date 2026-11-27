@@ -2,6 +2,7 @@
   "app": {
     "titulo": "Mobile TCC"
   },
+
   "home": {
     "fotos": [
       "assets/images/fase_egito.png",
@@ -33,6 +34,7 @@
       }
     ]
   },
+
   "empresa": {
     "titulo": "EMPRESA",
     "imagemHeader": "assets/images/header_empresa.png",
@@ -66,6 +68,7 @@
       }
     ]
   },
+
   "jogo": {
     "titulo": "JOGO",
     "imagemHeader": "assets/images/header_jogo.jpeg",
@@ -316,6 +319,7 @@
       }
     ]
   },
+
   "equipe": {
     "titulo": "EQUIPE",
     "imagemHeader": "assets/images/header_equipe.jpeg",
@@ -327,7 +331,7 @@
         "foto": "assets/images/membro_1.jpeg"
       },
       {
-        "nome": "Filipe Ichiro R. Okuizume",
+        "nome": "Filipe Ichiro R. Okuizumi",
         "cargo": "3D Modelator",
         "texto": "Sou uma pessoa determinada, responsável e dedicada, que busca sempre dar o melhor de si em todas as atividades realizadas. Tenho facilidade para aprender coisas novas, adaptar-me a diferentes situações e trabalhar em equipe, valorizando o respeito, a colaboração e a boa comunicação. Sou comprometida com minhas responsabilidades, procuro cumprir minhas tarefas com organização, atenção e dedicação, sempre buscando alcançar bons resultados.\n\nTenho disposição para enfrentar novos desafios, desenvolver minhas habilidades e adquirir conhecimentos que contribuam para meu crescimento pessoal e profissional. Busco constantemente novas oportunidades de aprendizado, estou aberta a receber orientações e aprender com experiências diferentes, procurando evoluir a cada dia. Meu objetivo é crescer profissionalmente, contribuir de forma positiva para o ambiente de trabalho e colaborar para o desenvolvimento e sucesso da empresa.",
         "foto": "assets/images/membro_2.jpeg"
@@ -346,6 +350,7 @@
       }
     ]
   },
+  
   "creditos": {
     "titulo": "CRÉDITOS",
     "imagemHeader": "assets/images/header_creditos.jpeg",

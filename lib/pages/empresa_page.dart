@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/conteudo.dart';
 import '../widgets/header_imagem.dart';
+import 'site/site_page.dart';
 
 class EmpresaPage extends StatelessWidget {
   final PaginaSimples dados;
@@ -99,6 +100,49 @@ class _CartaoSecao extends StatelessWidget {
                 fontSize: 14,
                 height: 1.8,
                 color: EmpresaPage.secundario,
+              ),
+            ),
+          ],
+
+          // Botão disponível somente em QUEM SOMOS.
+          if (secao.titulo.trim().toUpperCase() ==
+              'QUEM SOMOS') ...[
+            const SizedBox(height: 24),
+
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                icon: const Icon(
+                  Icons.language,
+                  size: 24,
+                ),
+                label: const Text(
+                  'Acessar nosso site',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: EmpresaPage.azul,
+                  foregroundColor: Colors.white,
+                  elevation: 2,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 16,
+                    horizontal: 20,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const SitePage(),
+                    ),
+                  );
+                },
               ),
             ),
           ],
