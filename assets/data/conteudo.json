@@ -38,6 +38,10 @@
   "empresa": {
     "titulo": "EMPRESA",
     "imagemHeader": "assets/images/header_empresa.png",
+    "linkOficial": {
+      "titulo": "Acessar nosso site",
+      "url": "https://friendsdev-tcc.vercel.app/"
+    },
     "secoes": [
       {
         "titulo": "QUEM SOMOS",

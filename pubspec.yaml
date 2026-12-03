@@ -13,7 +13,6 @@ dependencies:
   pdfrx: 2.2.24
   url_launcher: ^6.3.3
   web: ^1.1.1
-  webview_flutter: ^4.10.0
 
 dev_dependencies:
   flutter_test:
@@ -27,6 +26,3 @@ flutter:
     - assets/data/
     - assets/images/
     - assets/documentation/
-    - assets/site/TurismoTcc-main/nossoSite/
-    - assets/site/TurismoTcc-main/nossoSite/css/
-    - assets/site/TurismoTcc-main/nossoSite/img/

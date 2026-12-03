@@ -11,7 +11,7 @@ O app reúne os quatro destinos do jogo, informações sobre os personagens, a a
 | Tela | Conteúdo |
 |---|---|
 | **Home** | Galeria com imagens das quatro fases e acesso às demais telas. |
-| **Empresa** | História, missão, visão e valores da Friends Dev. O botão **Acessar nosso site** abre o site institucional dentro do app. |
+| **Empresa** | História, missão, visão e valores da Friends Dev. O botão **Acessar nosso site** abre o site institucional diretamente no navegador externo. |
 | **Jogo** | Fichas dos destinos com cenário, personagem, objeto cultural e etapas da aventura em Unity. |
 | **Equipe** | Cartões com os quatro integrantes e suas áreas de atuação. |
 | **Créditos** | Professores, agradecimentos, referências e o PDF final. A versão nativa abre o PDF no app, e a versão Web oferece o download. |
@@ -46,7 +46,7 @@ flutter devices
 - **Android.** Abra um emulador ou conecte um aparelho e execute `flutter run -d ID_DO_DISPOSITIVO`. Substitua o identificador pelo que aparece em `flutter devices`.
 - **iOS.** No macOS, use o Xcode para iniciar um simulador ou configurar o aparelho e selecione o dispositivo com `flutter run -d ID_DO_DISPOSITIVO`.
 
-O site da Friends Dev é carregado dos arquivos incluídos no aplicativo. Em Android e iOS, ele abre em uma WebView. Na versão Web, é exibido em um iframe. Consulte a [integração do site](https://github.com/Guilherme-Nunes777/Mobile_TCC_Acrossing_the_World/wiki/Site-da-empresa).
+O site institucional está publicado em [friendsdev-tcc.vercel.app](https://friendsdev-tcc.vercel.app/). Na tela Empresa, o botão **Acessar nosso site** abre o navegador externo, sem WebView ou iframe. O endereço é configurado em `assets/data/conteudo.json`.
 
 ## Estrutura do projeto
 
@@ -57,10 +57,10 @@ O site da Friends Dev é carregado dos arquivos incluídos no aplicativo. Em And
 | [`lib/models/`](lib/models/) e [`lib/services/`](lib/services/) | Modelos Dart, leitura dos dados e download do PDF na Web. |
 | [`lib/widgets/`](lib/widgets/) e [`lib/theme/`](lib/theme/) | Componentes reutilizáveis e cores do aplicativo. |
 | [`assets/data/conteudo.json`](assets/data/conteudo.json) | Textos, galeria, destinos, equipe, referências e caminhos dos arquivos. |
-| [`assets/images/`](assets/images/), [`assets/site/`](assets/site/) e [`assets/documentation/`](assets/documentation/) | Imagens, arquivos do site e PDF do TCC. |
-| [`test/`](test/) | Testes da Home e do carrossel. |
+| [`assets/images/`](assets/images/) e [`assets/documentation/`](assets/documentation/) | Imagens e PDF do TCC. |
+| [`test/`](test/) | Testes da Home, do carrossel e da navegação externa na aba Empresa. |
 
-As dependências estão no [`pubspec.yaml`](pubspec.yaml). O app usa `pdfrx` para visualizar o PDF, `url_launcher` para referências externas, `webview_flutter` para o site nas plataformas móveis e `web` para integrá-lo ao navegador.
+As dependências estão no [`pubspec.yaml`](pubspec.yaml). O app usa `pdfrx` para visualizar o PDF, `url_launcher` para referências externas e para abrir o site institucional no navegador, e `web` para o download do PDF na versão Web.
 
 ## Testes
 

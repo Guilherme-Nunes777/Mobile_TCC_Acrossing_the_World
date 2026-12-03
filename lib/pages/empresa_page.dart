@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/conteudo.dart';
 import '../widgets/header_imagem.dart';
-import 'site/site_page.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class EmpresaPage extends StatelessWidget {
   final PaginaSimples dados;
@@ -34,7 +34,10 @@ class EmpresaPage extends StatelessWidget {
               child: Column(
                 children: [
                   for (final secao in dados.secoes)
-                    _CartaoSecao(secao: secao),
+                    _CartaoSecao(
+                        secao: secao,
+                        siteUrl: dados.linkOficialUrl,
+                        siteTitulo: dados.linkOficialTitulo),
                 ],
               ),
             ),
@@ -47,10 +50,39 @@ class EmpresaPage extends StatelessWidget {
 
 class _CartaoSecao extends StatelessWidget {
   final Secao secao;
+  final String siteUrl;
+  final String siteTitulo;
 
   const _CartaoSecao({
     required this.secao,
+    required this.siteUrl,
+    required this.siteTitulo,
   });
+
+  Future<void> _abrirSite(BuildContext context) async {
+    final uri = Uri.tryParse(siteUrl.trim());
+    if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Endereço do site indisponível.')),
+      );
+      return;
+    }
+    try {
+      final abriu = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+        webOnlyWindowName: '_blank',
+      );
+      if (abriu) return;
+    } catch (_) {
+      // Mantém o usuário no aplicativo se o navegador não abrir.
+    }
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Não foi possível abrir o site.')),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -105,20 +137,18 @@ class _CartaoSecao extends StatelessWidget {
           ],
 
           // Botão disponível somente em QUEM SOMOS.
-          if (secao.titulo.trim().toUpperCase() ==
-              'QUEM SOMOS') ...[
+          if (secao.titulo.trim().toUpperCase() == 'QUEM SOMOS') ...[
             const SizedBox(height: 24),
-
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
                 icon: const Icon(
-                  Icons.language,
+                  Icons.open_in_new,
                   size: 24,
                 ),
-                label: const Text(
-                  'Acessar nosso site',
-                  style: TextStyle(
+                label: Text(
+                  siteTitulo.trim().isEmpty ? 'Acessar nosso site' : siteTitulo,
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -135,14 +165,7 @@ class _CartaoSecao extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const SitePage(),
-                    ),
-                  );
-                },
+                onPressed: () => _abrirSite(context),
               ),
             ),
           ],
@@ -151,8 +174,7 @@ class _CartaoSecao extends StatelessWidget {
             const SizedBox(height: 22),
             const _LinhaAzul(),
             const SizedBox(height: 22),
-            for (final topico in secao.topicos)
-              _CartaoTopico(topico: topico),
+            for (final topico in secao.topicos) _CartaoTopico(topico: topico),
           ],
         ],
       ),
